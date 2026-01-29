@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Myanmar Earthquake Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Myanmar Earthquake Explorer</div>
+      <div class="subtitle">USGS earthquake search service (Myanmar)</div>
+      <div class="status" id="status">Idle</div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel">
+        <section class="card">
+          <h2>Query</h2>
+          <div class="grid">
+            <label>
+              Start (UTC)
+              <input id="startDate" type="date" />
+            </label>
+            <label>
+              End (UTC)
+              <input id="endDate" type="date" />
+            </label>
+            <label>
+              Min magnitude
+              <input id="minMag" type="number" min="-1" max="10" step="0.1" value="2.5" />
+            </label>
+            <label>
+              Max results
+              <input id="limit" type="number" min="1" max="20000" step="1" value="2000" />
+            </label>
+          </div>
+
+          <details class="details">
+            <summary>Myanmar bounding box</summary>
+            <div class="small">
+              <div>Lat: <span id="bboxLat"></span></div>
+              <div>Lon: <span id="bboxLon"></span></div>
+              <div class="muted">
+                This uses a Myanmar rectangle filter supported by the USGS event search API.
+              </div>
+            </div>
+          </details>
+
+          <div class="row">
+            <button id="refreshBtn" class="primary">Refresh</button>
+            <button id="resetViewBtn">Reset view</button>
+          </div>
+
+          <div class="row row-tight">
+            <label class="inline">
+              <input id="autoRefresh" type="checkbox" />
+              Auto-refresh
+            </label>
+            <select id="autoRefreshInterval" title="Auto-refresh interval">
+              <option value="60">Every 1 min</option>
+              <option value="300" selected>Every 5 min</option>
+              <option value="900">Every 15 min</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Results</h2>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Count</div>
+              <div class="metric-value" id="resultCount">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Updated</div>
+              <div class="metric-value" id="lastUpdated">—</div>
+            </div>
+          </div>
+          <div class="legend">
+            <div class="legend-title">Magnitude</div>
+            <div class="legend-row"><span class="dot mag2"></span> 2–3</div>
+            <div class="legend-row"><span class="dot mag3"></span> 3–4</div>
+            <div class="legend-row"><span class="dot mag4"></span> 4–5</div>
+            <div class="legend-row"><span class="dot mag5"></span> 5+</div>
+          </div>
+          <ol id="resultList" class="list"></ol>
+        </section>
+      </aside>
+
+      <section class="map-wrap">
+        <div id="map" class="map" role="application" aria-label="Earthquake map"></div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
